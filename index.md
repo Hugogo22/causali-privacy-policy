@@ -1,7 +1,7 @@
 # Politique de Confidentialité de Causali
 
-**Dernière mise à jour :** 12 novembre 2026  
-**Date d'entrée en vigueur :** 12 novembre 2026  
+**Dernière mise à jour :** 15 novembre 2026  
+**Date d'entrée en vigueur :** 15 novembre 2026  
 
 **Causali** est une application de journal alimentaire et de suivi de symptômes hors ligne pour Android, développée par **Hugo EYNARD** (développeur indépendant).
 
@@ -37,10 +37,14 @@ Toutes les informations que vous enregistrez sont stockées localement dans l'es
 ## 3. Autorisations de l'appareil
 
 ### Appareil photo (Optionnel)
-- **Finalité :** Utilisé uniquement pour scanner les codes-barres de produits alimentaires (EAN-13, EAN-8, UPC-A, UPC-E) afin de les rechercher dans la base de données alimentaire hors ligne, et pour scanner les codes QR Causali lorsque vous importez une recette ou un aliment personnalisé partagé par un autre utilisateur.
-- **Traitement en mémoire en temps réel :** Les images de la caméra sont analysées temporairement dans la mémoire vive (RAM) de l'appareil via Google ML Kit et supprimées immédiatement après l'analyse.
-- **Aucune photo ni vidéo :** Causali ne capture, n'enregistre, ne stocke et ne transmet jamais de photos ou de séquences vidéo.
-- **Accès facultatif :** Vous pouvez refuser ou révoquer l'autorisation d'accès à l'appareil photo à tout moment et rechercher ou saisir vos aliments et codes-barres manuellement.
+- **Finalité :** Utilisé uniquement pour scanner les codes-barres de produits alimentaires (EAN-13, EAN-8, UPC-A, UPC-E) afin de les rechercher dans la base de données alimentaire hors ligne, pour scanner les codes QR Causali lorsque vous importez une recette ou un aliment personnalisé partagé par un autre utilisateur et, si vous le choisissez, pour photographier une recette imprimée afin d'en lire la liste d'ingrédients.
+- **Traitement en mémoire en temps réel :** Les images de la caméra, ainsi qu'une photo de recette que vous prenez, sont analysées temporairement dans la mémoire vive (RAM) de l'appareil via Google ML Kit, sur votre appareil, et supprimées immédiatement après l'analyse.
+- **Aucune photo conservée ni transmise :** Causali n'enregistre, ne stocke et ne transmet jamais de photos ou de séquences vidéo. Une photo de recette n'est jamais écrite dans le stockage ni ajoutée à votre galerie ; seul le texte qui en est extrait est conservé, dans le champ de texte de la recette, jusqu'à ce que vous enregistriez ou abandonniez la recette.
+- **Accès facultatif :** Vous pouvez refuser ou révoquer l'autorisation d'accès à l'appareil photo à tout moment et rechercher ou saisir vos aliments, codes-barres et recettes manuellement.
+
+### Photos et captures d'écran que vous choisissez
+- **Finalité :** Lors de l'import d'une recette, vous pouvez choisir une photo ou une capture d'écran avec le sélecteur de photos d'Android, ou en partager une vers Causali depuis une autre application. Causali reçoit uniquement l'image que vous sélectionnez ; il ne demande pas l'accès à votre galerie.
+- **Reconnaissance de texte sur l'appareil :** L'image est lue dans la mémoire de l'appareil via la reconnaissance de texte locale de Google ML Kit. Elle n'est jamais copiée, stockée ni transmise ; seul le texte reconnu est conservé, dans le champ de texte de la recette, jusqu'à ce que vous enregistriez ou abandonniez la recette.
 
 ---
 

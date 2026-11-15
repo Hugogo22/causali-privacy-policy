@@ -1,7 +1,7 @@
 # Privacy Policy for Causali
 
-**Last Updated:** November 12, 2026  
-**Effective Date:** November 12, 2026  
+**Last Updated:** November 15, 2026  
+**Effective Date:** November 15, 2026  
 
 **Causali** is an offline food and symptom diary application for Android, developed by **Hugo EYNARD** (independent developer).
 
@@ -37,10 +37,14 @@ All information you record is stored locally in the application's private sandbo
 ## 3. Device Permissions
 
 ### Camera (Optional)
-- **Purpose:** Used solely to scan retail grocery barcodes (EAN-13, EAN-8, UPC-A, UPC-E) against the offline food database, and to scan Causali QR codes when you import a recipe or custom food shared by another user.
-- **Real-Time Memory Processing:** Camera frames are analyzed temporarily in device memory (RAM) via Google ML Kit and released immediately after analysis.
-- **No Photos or Video:** Causali never captures, saves, records, or transmits photos or video frames.
-- **Optional Access:** You can decline or revoke camera permission at any time and search or enter foods and barcodes manually.
+- **Purpose:** Used solely to scan retail grocery barcodes (EAN-13, EAN-8, UPC-A, UPC-E) against the offline food database, to scan Causali QR codes when you import a recipe or custom food shared by another user, and, when you choose to, to photograph a printed recipe so its ingredient list can be read.
+- **Real-Time Memory Processing:** Camera frames, and a recipe photo you take, are analyzed temporarily in device memory (RAM) via Google ML Kit, on your device, and released immediately after analysis.
+- **No Stored or Transmitted Photos:** Causali never saves, records, or transmits photos or video frames. A recipe photo is never written to storage or added to your gallery; only the text read from it is kept, in the recipe text field, until you save or discard the recipe.
+- **Optional Access:** You can decline or revoke camera permission at any time and search or enter foods, barcodes, and recipes manually.
+
+### Photos and Screenshots You Choose
+- **Purpose:** When importing a recipe, you can pick a photo or screenshot with the Android photo picker, or share one to Causali from another app. Causali only receives the image you select; it does not request access to your photo library.
+- **On-Device Text Recognition:** The image is read in device memory via Google ML Kit's on-device text recognition. The image is never copied, stored, or transmitted; only the recognized text is kept, in the recipe text field, until you save or discard the recipe.
 
 ---
 
