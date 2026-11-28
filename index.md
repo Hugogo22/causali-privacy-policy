@@ -1,7 +1,7 @@
 # Politique de Confidentialité de Causali
 
-**Dernière mise à jour :** 24 novembre 2026  
-**Date d'entrée en vigueur :** 24 novembre 2026  
+**Dernière mise à jour :** 28 novembre 2026  
+**Date d'entrée en vigueur :** 28 novembre 2026  
 
 **Causali** est une application de journal alimentaire et de suivi de symptômes hors ligne pour Android, développée par **Hugo EYNARD** (développeur indépendant).
 
@@ -37,10 +37,10 @@
 
 Toutes les informations que vous enregistrez sont stockées localement dans l'espace privé (sandbox) de l'application sur votre appareil :
 
-- **Repas et nutrition :** Noms des repas, horodatages, poids des portions en grammes, valeurs nutritionnelles (calories, macronutriments, micronutriments), classifications FODMAP, ainsi que les aliments personnalisés ou recettes que vous créez.
+- **Repas et nutrition :** Noms des repas, horodatages, poids des portions en grammes, valeurs nutritionnelles (calories, macronutriments, micronutriments), classifications FODMAP, ainsi que les aliments personnalisés (y compris le groupe d'aliments que vous leur attribuez) ou recettes que vous créez.
 - **Symptômes et santé :** Symptômes que vous choisissez de suivre (tels que ballonnements, douleurs abdominales, crampes, nausées, diarrhée, constipation, maux de tête ou fatigue), niveaux d'intensité (Léger, Modéré, Sévère) et horodatages.
 - **Objectifs et préférences :** Objectifs quotidiens en calories, macronutriments et micronutriments, horaires de repas par défaut, repas prédéfinis, langue de l'application, réglages d'affichage et préférences de téléchargement des catalogues (Wi-Fi uniquement, liste en cache des catalogues disponibles).
-- **Corrélations :** Calculs statistiques (risque relatif, intervalles de confiance à 95 %, coefficient Phi et valeurs p) effectués directement sur votre appareil pour vous aider à identifier les associations entre vos aliments et vos symptômes.
+- **Corrélations :** Comparaisons statistiques des aliments, des groupes d'aliments, des familles de FODMAP et des nutriments (risque relatif avec intervalles de confiance exacts à 95 %, test exact de Fisher, coefficient Phi et valeurs p ajustées pour les comparaisons multiples) effectuées directement sur votre appareil pour vous aider à identifier les associations entre vos aliments et vos symptômes.
 
 ---
 
@@ -74,7 +74,7 @@ Toutes les informations que vous enregistrez sont stockées localement dans l'es
 
 ## 5. Contrôle et suppression de vos données
 
-- **Exportation des données :** Vous pouvez exporter à tout moment l'intégralité de votre journal, vos aliments personnalisés, vos recettes et vos paramètres sous forme de fichier JSON non chiffré ou d'archive ZIP chiffrée (AES-256) protégée par mot de passe via le sélecteur de fichiers système d'Android. Une fois le fichier exporté, vous êtes responsable de sa protection à l'emplacement choisi.
+- **Exportation des données :** Vous pouvez exporter à tout moment l'intégralité de votre journal, vos aliments personnalisés, vos recettes et vos paramètres (accompagnés d'une copie des aliments de catalogue qu'ils utilisent, pour que la sauvegarde se restaure sur n'importe quel appareil) sous forme de fichier JSON non chiffré ou d'archive ZIP chiffrée (AES-256) protégée par mot de passe via le sélecteur de fichiers système d'Android. Une fois le fichier exporté, vous êtes responsable de sa protection à l'emplacement choisi.
 - **Importation des données :** Vous pouvez restaurer ou fusionner des sauvegardes précédentes à partir de fichiers stockés sur votre appareil.
 - **Partage par code QR :** Vous pouvez choisir d'afficher un code QR pour l'une de vos recettes, l'un de vos aliments personnalisés ou l'un de vos repas afin qu'un autre utilisateur de Causali le scanne. Le code contient uniquement cet élément (noms, ingrédients ou aliments, quantités, valeurs nutritionnelles et FODMAP). Il ne contient jamais votre historique de symptômes, vos objectifs ni aucun élément permettant de vous identifier. Rien n'est envoyé sur un réseau ; le code n'existe qu'à l'écran, et toute personne qui le voit ou le photographie peut en lire le contenu.
 - **Suppression d'un catalogue pays :** Vous pouvez supprimer à tout moment un catalogue pays téléchargé dans **Paramètres → Catalogues d'aliments**. Son fichier est supprimé immédiatement et les vérifications automatiques s'arrêtent s'il ne reste aucun catalogue pays, tandis que les aliments déjà enregistrés dans votre journal ou vos recettes sont conservés localement.

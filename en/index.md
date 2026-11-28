@@ -1,7 +1,7 @@
 # Privacy Policy for Causali
 
-**Last Updated:** November 24, 2026  
-**Effective Date:** November 24, 2026  
+**Last Updated:** November 28, 2026  
+**Effective Date:** November 28, 2026  
 
 **Causali** is an offline-first food and symptom diary application for Android, developed by **Hugo EYNARD** (independent developer).
 
@@ -37,10 +37,10 @@
 
 All information you record is stored locally in the application's private sandbox on your device:
 
-- **Meals & Nutrition:** Meal names, timestamps, portion weights in grams, nutritional values (calories, macros, micros), FODMAP classifications, and custom foods or recipes you create.
+- **Meals & Nutrition:** Meal names, timestamps, portion weights in grams, nutritional values (calories, macros, micros), FODMAP classifications, and custom foods (including the food group you choose for them) or recipes you create.
 - **Symptoms & Health:** Symptoms you choose to track (such as bloating, abdominal pain, cramps, nausea, diarrhea, constipation, headache, or fatigue), severity ratings (Mild, Moderate, Severe), and timestamps.
 - **Goals & Preferences:** Daily calorie, macronutrient, and micronutrient targets, default meal schedules, food presets, the app language, display settings, and catalog download preferences (Wi-Fi-only toggle and cached list of available catalogs).
-- **Correlations:** Statistical calculations (Relative Risk, 95% Confidence Intervals, Phi coefficient, and p-values) computed on-device to help you discover associations between foods and symptoms.
+- **Correlations:** Statistical comparisons of single foods, food groups, FODMAP families, and nutrients (relative risk with exact 95% confidence intervals, Fisher's exact test, Phi coefficient, and p-values adjusted for multiple comparisons) computed on-device to help you discover associations between foods and symptoms.
 
 ---
 
@@ -74,7 +74,7 @@ All information you record is stored locally in the application's private sandbo
 
 ## 5. Your Data Control & Deletion
 
-- **Exporting Data:** You can export your full diary, custom foods, recipes, and settings at any time as an unencrypted JSON file or a password-protected AES-256 encrypted ZIP archive using Android's system file picker. Once exported, you are responsible for safeguarding the file in your chosen location.
+- **Exporting Data:** You can export your full diary, custom foods, recipes, and settings (along with copies of the catalog foods they use, so the backup restores on any device) at any time as an unencrypted JSON file or a password-protected AES-256 encrypted ZIP archive using Android's system file picker. Once exported, you are responsible for safeguarding the file in your chosen location.
 - **Importing Data:** You can restore or merge previous backups from files stored on your device.
 - **Sharing by QR Code:** You can choose to display a QR code for one of your recipes, custom foods, or meals so that another Causali user can scan it. The code contains only that item (names, ingredients or foods, quantities, and nutrition and FODMAP values). It never contains your symptom history, goals, or anything identifying you. Nothing is sent over a network; the code only exists on your screen, and anyone who can see or photograph it can read its contents.
 - **Removing a Country Catalog:** You can delete any downloaded country catalog at any time in **Settings → Food catalogs**. Its file is deleted immediately and weekly update checks stop if no country catalog remains installed, while foods already logged in your diary or recipes are preserved locally.
