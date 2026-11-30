@@ -11,7 +11,7 @@
 
 - **Offline-First Diary:** Causali has no user accounts and no cloud database for your diary. Your meals, symptoms, custom foods, recipes, goals, and correlations stay strictly on your device.
 - **Optional Country Food Catalogs:** The app downloads optional public food catalogs (such as a full country catalog) from the static catalog host, only when you open **Settings → Food catalogs** or install a catalog. Once downloaded, they work offline.
-- **Optional AI Logging (Off by Default):** If you turn it on, you can log a meal from a photo of your plate or from a description you type or dictate. That one photo or text is sent to our server and on to Google's Gemini service to list the foods; neither the app nor our server keeps it. Your voice is turned into text on your device and is never sent. Nothing else is sent: no diary, no symptoms, no identifiers.
+- **Optional AI Logging (Off by Default):** If you turn it on, you can log a meal from a photo of your plate or from a description you type or dictate. That one photo or text is sent to our server and on to Google's Gemini service to list the foods; neither the app nor our server keeps it. Causali has no access to the microphone: to dictate, you use your keyboard's microphone. Nothing else is sent: no diary, no symptoms, no identifiers.
 - **Zero Diary Data Collection:** Your food, symptom, and health entries never leave your device unless you yourself export a backup or share a recipe, custom food, or meal by QR code. The developer cannot view, access, or recover your data.
 - **Full Privacy & Security:** Your diary is encrypted at rest, excluded from unencrypted cloud backups, and under your complete control.
 
@@ -44,7 +44,7 @@ AI logging is **off by default**. It only works after you accept a consent scree
   - **Photos** are made smaller (1024 pixels) and re-encoded before sending, which removes their location, date, and camera details. They are never written to your device's storage or gallery by this feature.
   - **Descriptions** are sent as the text you see in the text box, at most 1,000 characters. Avoid including anything other than your meal, such as names.
   - **Never sent:** your diary, symptoms, results, goals, other meals, account or device identifiers, or advertising IDs.
-- **Dictation Stays on Your Device:** When you tap the microphone, your speech is recognized by Android's **on-device** speech recognizer. The audio is processed on your phone and is never sent to us, to Google, or to anyone else; only the resulting text, which you can read and edit first, is sent when you tap **Find the foods**. On phones without on-device speech recognition, the microphone button is not shown.
+- **Dictation With Your Keyboard:** Causali does not ask for the microphone permission and never records audio. If you dictate your description, you do it with your keyboard's microphone (for example Gboard): speech recognition is done by the keyboard, under its own privacy terms, and Causali only receives the typed text. Only that text, which you can read and edit first, is sent when you tap **Find the foods**.
 - **Who Processes It:**
   - **Our server** (a Cloudflare Worker operated by the developer) checks the Play Integrity token, applies daily limits, adds instructions, forwards the photo or text to Google's Gemini service, checks the answer, and returns it. It stores neither the photo, the text, nor the answer, and its logs contain only counts, timings, and outcomes (never the photo, the text, the food names, or your IP address). To apply per-network daily limits, it keeps a salted hash of your IP address for the current day only; the salt changes and the counters are deleted every day, so the hash cannot be linked back to you afterwards.
   - **Cloudflare** runs the server and, as for any HTTPS connection, transiently processes your IP address and connection metadata.
@@ -77,11 +77,6 @@ All information you record is stored locally in the application's private sandbo
 ### Photos and Screenshots You Choose
 - **Purpose:** When importing a recipe, you can pick a photo or screenshot with the Android photo picker, or share one to Causali from another app. Causali only receives the image you select; it does not request access to your photo library.
 - **On-Device Text Recognition:** The image is read in device memory via Google ML Kit's on-device text recognition. The image is never copied, stored, or transmitted; only the recognized text is kept, in the recipe text field, until you save or discard the recipe.
-
-### Microphone (Optional, AI Logging Only)
-- **Purpose:** Used only while you dictate a meal description in AI logging, after you tap the microphone button.
-- **On-Device Only:** Speech is recognized by Android's on-device speech recognizer. Causali never records, stores, or transmits audio, and does not use speech recognizers that send audio to a server.
-- **Optional Access:** You can decline or revoke the microphone permission at any time and type your description instead.
 
 ### Network & Background Catalog Downloads
 - **Declared Permissions:** `INTERNET`, `ACCESS_NETWORK_STATE`, `FOREGROUND_SERVICE`, `FOREGROUND_SERVICE_DATA_SYNC`, plus `WAKE_LOCK` and `RECEIVE_BOOT_COMPLETED` (added by AndroidX WorkManager).
