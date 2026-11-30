@@ -1,7 +1,7 @@
 # Privacy Policy for Causali
 
-**Last Updated:** November 28, 2026  
-**Effective Date:** November 28, 2026  
+**Last Updated:** November 30, 2026  
+**Effective Date:** November 30, 2026  
 
 **Causali** is an offline-first food and symptom diary application for Android, developed by **Hugo EYNARD** (independent developer).
 
@@ -10,7 +10,8 @@
 ## Quick Summary
 
 - **Offline-First Diary:** Causali has no user accounts and no cloud database for your diary. Your meals, symptoms, custom foods, recipes, goals, and correlations stay strictly on your device.
-- **Optional Country Food Catalogs:** The app's only network use is downloading optional public food catalogs (such as a full country catalog) from the static catalog host, only when you open **Settings → Food catalogs** or install a catalog. Once downloaded, they work offline.
+- **Optional Country Food Catalogs:** The app downloads optional public food catalogs (such as a full country catalog) from the static catalog host, only when you open **Settings → Food catalogs** or install a catalog. Once downloaded, they work offline.
+- **Optional AI Logging (Off by Default):** If you turn it on, you can log a meal from a photo of your plate or from a description you type or dictate. That one photo or text is sent to our server and on to Google's Gemini service to list the foods, then discarded. Your voice is turned into text on your device and is never sent. Nothing else is sent: no diary, no symptoms, no identifiers.
 - **Zero Diary Data Collection:** Your food, symptom, and health entries never leave your device unless you yourself export a backup or share a recipe, custom food, or meal by QR code. The developer cannot view, access, or recover your data.
 - **Full Privacy & Security:** Your diary is encrypted at rest, excluded from unencrypted cloud backups, and under your complete control.
 
@@ -19,7 +20,8 @@
 ## 1. Offline-First Architecture & Optional Catalog Downloads
 
 - **Offline Diary:** All core features—logging meals, searching the bundled food catalog, scanning barcodes, tracking symptoms, creating recipes, computing correlations, and exporting/importing backups—run offline on your device without network access.
-- **Optional Country Food Catalogs (Only Network Use):**
+- **Network Use Is Limited to Two Optional Features:** downloading country food catalogs (below) and AI logging, if you turn it on (section 1A).
+- **Optional Country Food Catalogs:**
   - **No Background Requests by Default:** Causali makes zero network requests at startup or during normal diary use.
   - **User-Initiated Requests:** Opening **Settings → Food catalogs** fetches the public list of available catalogs (`index.json`). Tapping **Download** or **Update** downloads the compressed public catalog file (`.db.gz`) and verifies its SHA-256 checksum before installing it.
   - **Weekly Update Checks (Only While a Country Catalog Is Installed):** While at least one country catalog is installed, a background job (restricted by default to Wi-Fi / unmetered networks, configurable in **Settings → Food catalogs**) checks `index.json` weekly and updates installed catalogs when a newer version is published. Removing all country catalogs stops these checks immediately.
@@ -28,8 +30,28 @@
 - **No Third-Party Tracking & Strict Network Lockdown:**
   - Causali contains zero advertising SDKs, zero analytics trackers, and zero remote crash reporting services.
   - Google DataTransport's background telemetry components (bundled transitively by Google ML Kit) are removed in the application manifest so they cannot schedule or send background telemetry.
-  - Android's Network Security Configuration (`network_security_config.xml`) blocks all cleartext HTTP traffic and trusts **no** Certificate Authorities by default (empty `<trust-anchors />`), allowing HTTPS **only** to `catalog.causali.fr`. No third-party library bundled in the app can connect to external servers.
+  - Android's Network Security Configuration (`network_security_config.xml`) blocks all cleartext HTTP traffic and trusts **no** Certificate Authorities by default (empty `<trust-anchors />`), allowing HTTPS **only** to `catalog.causali.fr` and to the AI logging server (section 1A). No third-party library bundled in the app can connect to external servers.
   - **Google Play Services Note (ML Kit):** Barcode scanning and recipe text recognition use bundled on-device Google ML Kit models (images, barcodes, and recognized text never leave your device). On devices with Google Play Services, Google's ML Kit SDK makes a local Android IPC call (`TelemetryLogging`) to Google Play Services reporting basic API invocation status and timing (no images, barcodes, text, or diary data), independently of Causali's network permissions.
+
+---
+
+## 1A. Optional AI Logging (Plate Photo or Meal Description)
+
+AI logging is **off by default**. It only works after you accept a consent screen that explains what is sent, and you can turn it off at any time in **Settings → AI logging**.
+
+- **What It Does:** You take or pick a photo of your plate, or type or dictate a short description of your meal (for example "two slices of wholemeal bread and a plain yoghurt"). An online service lists the foods it sees or reads, with estimated amounts. Causali then matches them to its own on-device food catalog and shows you every food and amount to check. Nothing is added to your diary until you confirm it.
+- **What Is Sent, Per Request:** only the one photo or the one description you chose to send, the language of the app, and a Google Play Integrity token (see below).
+  - **Photos** are made smaller (1024 pixels) and re-encoded before sending, which removes their location, date, and camera details. They are never written to your device's storage or gallery by this feature.
+  - **Descriptions** are sent as the text you see in the text box, at most 1,000 characters. Avoid including anything other than your meal, such as names.
+  - **Never sent:** your diary, symptoms, results, goals, other meals, account or device identifiers, or advertising IDs.
+- **Dictation Stays on Your Device:** When you tap the microphone, your speech is recognized by Android's **on-device** speech recognizer. The audio is processed on your phone and is never sent to us, to Google, or to anyone else; only the resulting text, which you can read and edit first, is sent when you tap **Find the foods**. On phones without on-device speech recognition, the microphone button is not shown.
+- **Who Processes It:**
+  - **Our server** (a Cloudflare Worker operated by the developer) checks the Play Integrity token, applies daily limits, adds instructions, forwards the photo or text to Google's Gemini service, checks the answer, and returns it. It stores neither the photo, the text, nor the answer, and its logs contain only counts, timings, and outcomes (never the photo, the text, the food names, or your IP address). To apply per-network daily limits, it keeps a salted hash of your IP address for the current day only; the salt changes and the counters are deleted every day, so the hash cannot be linked back to you afterwards.
+  - **Cloudflare** runs the server and, as for any HTTPS connection, transiently processes your IP address and connection metadata.
+  - **Google (Gemini API)** receives the photo or text with our instructions and returns the list of foods. The developer uses Gemini as a paid service, under terms where Google does not use your photo or text to train its models. Google may keep requests for a limited period solely to detect abuse, as described in Google's Gemini API terms.
+  - **Google Play Integrity:** Before each request, the app asks Google Play for a token proving the request comes from the genuine Causali app on a genuine device. The token is bound to that one photo or text (by its SHA-256 hash, not its content). Our server sends the token to Google to verify it. Google Play processes device integrity information to issue it.
+- **International Transfers:** Google may process requests outside the European Economic Area, under the safeguards of its data processing terms (such as the EU-US Data Privacy Framework and Standard Contractual Clauses).
+- **No Storage by the App:** The app keeps no copy of what it sent. The foods you confirm are saved in your encrypted diary like any other entry.
 
 ---
 
@@ -49,16 +71,21 @@ All information you record is stored locally in the application's private sandbo
 ### Camera (Optional)
 - **Purpose:** Used solely to scan retail grocery barcodes (EAN-13, EAN-8, UPC-A, UPC-E) against the offline food catalogs on your device, to scan Causali QR codes when you import a recipe, custom food, or meal shared by another user, and, when you choose to, to photograph a printed recipe so its ingredient list can be read.
 - **Real-Time Memory Processing:** Camera frames, and a recipe photo you take, are analyzed temporarily in device memory (RAM) via Google ML Kit, on your device, and released immediately after analysis.
-- **No Stored or Transmitted Photos:** Causali never saves, records, or transmits photos or video frames. A recipe photo is never written to storage or added to your gallery; only the text read from it is kept, in the recipe text field, until you save or discard the recipe.
+- **Photos Stay on Your Device, Except AI Logging:** Causali never saves or records photos or video frames. A recipe photo is never written to storage or added to your gallery; only the text read from it is kept, in the recipe text field, until you save or discard the recipe. The only photo that ever leaves your device is a plate photo you choose to send with AI logging, if you turned it on (section 1A).
 - **Optional Access:** You can decline or revoke camera permission at any time and search or enter foods, barcodes, and recipes manually.
 
 ### Photos and Screenshots You Choose
 - **Purpose:** When importing a recipe, you can pick a photo or screenshot with the Android photo picker, or share one to Causali from another app. Causali only receives the image you select; it does not request access to your photo library.
 - **On-Device Text Recognition:** The image is read in device memory via Google ML Kit's on-device text recognition. The image is never copied, stored, or transmitted; only the recognized text is kept, in the recipe text field, until you save or discard the recipe.
 
+### Microphone (Optional, AI Logging Only)
+- **Purpose:** Used only while you dictate a meal description in AI logging, after you tap the microphone button.
+- **On-Device Only:** Speech is recognized by Android's on-device speech recognizer. Causali never records, stores, or transmits audio, and does not use speech recognizers that send audio to a server.
+- **Optional Access:** You can decline or revoke the microphone permission at any time and type your description instead.
+
 ### Network & Background Catalog Downloads
 - **Declared Permissions:** `INTERNET`, `ACCESS_NETWORK_STATE`, `FOREGROUND_SERVICE`, `FOREGROUND_SERVICE_DATA_SYNC`, plus `WAKE_LOCK` and `RECEIVE_BOOT_COMPLETED` (added by AndroidX WorkManager).
-- **Strict Purpose:** Used solely to fetch the public catalog list and download or update user-selected country catalogs via a foreground `dataSync` job, check the Wi-Fi-only preference, and resume the weekly update check after reboot while a country catalog is installed. They are never used to transmit personal data or contact any other servers.
+- **Strict Purpose:** Used solely to fetch the public catalog list and download or update user-selected country catalogs via a foreground `dataSync` job, check the Wi-Fi-only preference, and resume the weekly update check after reboot while a country catalog is installed, and, if you turned on AI logging, to send the photo or description you choose (section 1A). They are never used to transmit your diary or contact any other servers.
 
 ---
 
@@ -88,17 +115,18 @@ All information you record is stored locally in the application's private sandbo
 ### European Economic Area & UK (GDPR / UK GDPR)
 - **Diary & Health Data (No Processing by the Developer):** Hugo EYNARD is the developer of Causali. Your food diary, symptoms, recipes, and goals remain exclusively on your device: the developer does not collect, receive, store, or otherwise process your diary or health data, and cannot act on requests concerning data that exists only on your device.
 - **Optional Catalog Downloads:** If you choose to open **Settings → Food catalogs** or download a country catalog from `catalog.causali.fr`, requests only fetch static public files with zero identifiers or diary data; the hosting provider (Cloudflare) transiently processes the IP address and standard HTTPS connection metadata needed to deliver the files and protect the service.
+- **Optional AI Logging:** If you turn on AI logging, the developer processes the photo or description you send, only to return the list of foods, on the basis of your consent (GDPR Art. 6(1)(a), and Art. 9(2)(a) insofar as it may reveal information about your health). Cloudflare and Google act as processors. Nothing is kept by the developer after the answer is returned. You can withdraw consent at any time in **Settings → AI logging**; this does not affect requests already made.
 - **Health Data:** Health and dietary entries are data concerning health. You decide what to enter; it is processed only on your device, under your sole control, for your personal use.
 - **Access, Correction, Erasure, and Portability:** You can view, correct, delete, and export all of your data directly at any time using the in-app view, edit, delete, and export features.
 
 ### California (CCPA / CPRA)
-- The developer does not collect, sell, rent, or share personal or sensitive personal information, and Causali does not engage in cross-context behavioral tracking.
+- The developer does not sell, rent, or share personal or sensitive personal information, and Causali does not engage in cross-context behavioral tracking. The only information the developer processes is the photo or description you choose to send with AI logging, used once to list foods and not kept.
 
 ---
 
 ## 7. Children's Privacy
 
-Causali is not directed to individuals under 13 years of age (or under 16 in the EEA/UK) and does not collect personal information from anyone.
+Causali is not directed to individuals under 13 years of age (or under 16 in the EEA/UK) and does not collect personal information from anyone. AI logging, if turned on, only processes the photo or description sent, without keeping it.
 
 ---
 
