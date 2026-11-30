@@ -11,7 +11,7 @@
 
 - **Offline-First Diary:** Causali has no user accounts and no cloud database for your diary. Your meals, symptoms, custom foods, recipes, goals, and correlations stay strictly on your device.
 - **Optional Country Food Catalogs:** The app downloads optional public food catalogs (such as a full country catalog) from the static catalog host, only when you open **Settings → Food catalogs** or install a catalog. Once downloaded, they work offline.
-- **Optional AI Logging (Off by Default):** If you turn it on, you can log a meal from a photo of your plate or from a description you type or dictate. That one photo or text is sent to our server and on to Google's Gemini service to list the foods, then discarded. Your voice is turned into text on your device and is never sent. Nothing else is sent: no diary, no symptoms, no identifiers.
+- **Optional AI Logging (Off by Default):** If you turn it on, you can log a meal from a photo of your plate or from a description you type or dictate. That one photo or text is sent to our server and on to Google's Gemini service to list the foods; neither the app nor our server keeps it. Your voice is turned into text on your device and is never sent. Nothing else is sent: no diary, no symptoms, no identifiers.
 - **Zero Diary Data Collection:** Your food, symptom, and health entries never leave your device unless you yourself export a backup or share a recipe, custom food, or meal by QR code. The developer cannot view, access, or recover your data.
 - **Full Privacy & Security:** Your diary is encrypted at rest, excluded from unencrypted cloud backups, and under your complete control.
 
@@ -40,7 +40,7 @@
 AI logging is **off by default**. It only works after you accept a consent screen that explains what is sent, and you can turn it off at any time in **Settings → AI logging**.
 
 - **What It Does:** You take or pick a photo of your plate, or type or dictate a short description of your meal (for example "two slices of wholemeal bread and a plain yoghurt"). An online service lists the foods it sees or reads, with estimated amounts. Causali then matches them to its own on-device food catalog and shows you every food and amount to check. Nothing is added to your diary until you confirm it.
-- **What Is Sent, Per Request:** only the one photo or the one description you chose to send, the language of the app, and a Google Play Integrity token (see below).
+- **What Is Sent, Per Request:** only the one photo or the one description you chose to send, the app's language and the catalog's language, and a Google Play Integrity token (see below).
   - **Photos** are made smaller (1024 pixels) and re-encoded before sending, which removes their location, date, and camera details. They are never written to your device's storage or gallery by this feature.
   - **Descriptions** are sent as the text you see in the text box, at most 1,000 characters. Avoid including anything other than your meal, such as names.
   - **Never sent:** your diary, symptoms, results, goals, other meals, account or device identifiers, or advertising IDs.
